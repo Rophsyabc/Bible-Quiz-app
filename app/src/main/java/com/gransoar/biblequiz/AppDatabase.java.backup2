@@ -1,0 +1,86 @@
+package com.gransoar.biblequiz;
+
+import android.content.Context;
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
+import androidx.annotation.NonNull;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+@Database(entities = {Question.class}, version = 1, exportSchema = false)
+public abstract class AppDatabase extends RoomDatabase {
+    
+    public abstract QuestionDao questionDao();
+    
+    private static volatile AppDatabase INSTANCE;
+    private static final int NUMBER_OF_THREADS = 4;
+    static final ExecutorService databaseWriteExecutor = Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+    
+    public static AppDatabase getDatabase(final Context context) {
+        if (INSTANCE == null) {
+            synchronized (AppDatabase.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                            AppDatabase.class, "bible_quiz_database")
+                            .addCallback(sRoomDatabaseCallback)
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
+    
+    private static RoomDatabase.Callback sRoomDatabaseCallback = new RoomDatabase.Callback() {
+        @Override
+        public void onCreate(@NonNull SupportSQLiteDatabase db) {
+            super.onCreate(db);
+            // If you want to keep data through app restarts,
+            // comment out the following block
+            databaseWriteExecutor.execute(() -> {
+                // Populate the database in the background.
+                // If you want to start with more questions, just add them.
+                QuestionDao dao = INSTANCE.questionDao();
+                
+                // Optional: Pre-populate with sample questions
+                // This could be used for initial setup or testing
+                populateInitialData(dao);
+            });
+        }
+    };
+    
+    /**
+     * Populate the database with initial sample questions
+     * This method can be customized to add default questions when the app is first installed
+     */
+    private static void populateInitialData(QuestionDao dao) {
+        // Delete all content here if you want a fresh start on app creation
+        dao.deleteAllQuestions();
+        
+        // Optional: Add some default questions
+        // Since QuestionBank already provides questions programmatically,
+        // we don't need to pre-populate the database
+        // But this method is here if you want to add persistent questions
+        
+        // Example of adding a default question:
+        // Question sampleQuestion = new Question(
+        //     "What is the first book of the Bible?",
+        //     "Genesis", "Exodus", "Leviticus", "Numbers",
+        //     "Genesis",
+        //     "General", "Easy", "Genesis is the first book of both the Bible and the Old Testament."
+        // );
+        // dao.insertQuestion(sampleQuestion);
+    }
+    
+    /**
+     * Close the database properly
+     */
+    public static void closeDatabase() {
+        if (INSTANCE != null && INSTANCE.isOpen()) {
+            INSTANCE.close();
+            INSTANCE = null;
+        }
+    }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Bible Book -->
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M30,25 L78,25 Q82,25 82,29 L82,79 Q82,83 78,83 L30,83 Q26,83 26,79 L26,29 Q26,25 30,25 Z"/>
+    
+    <!-- Book spine -->
+    <path
+        android:fillColor="#2c5282"
+        android:pathData="M26,25 L34,25 L34,83 L26,83 Z"/>
+    
+    <!-- Golden Cross -->
+    <path
+        android:fillColor="#d4af37"
+        android:pathData="M52,35 L56,35 L56,45 L66,45 L66,49 L56,49 L56,65 L52,65 L52,49 L42,49 L42,45 L52,45 Z"/>
+    
+    <!-- Text lines -->
+    <path
+        android:fillColor="#718096"
+        android:pathData="M40,38 L72,38 L72,40 L40,40 Z"/>
+    <path
+        android:fillColor="#718096"
+        android:pathData="M40,42 L70,42 L70,44 L40,44 Z"/>
+    <path
+        android:fillColor="#718096"
+        android:pathData="M40,55 L72,55 L72,57 L40,57 Z"/>
+    <path
+        android:fillColor="#718096"
+        android:pathData="M40,59 L68,59 L68,61 L40,61 Z"/>
+    <path
+        android:fillColor="#718096"
+        android:pathData="M40,63 L70,63 L70,65 L40,65 Z"/>
+        
+</vector>

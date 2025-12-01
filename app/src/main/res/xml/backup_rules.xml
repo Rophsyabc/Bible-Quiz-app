@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="bible_quiz_database" />
+    <include domain="sharedpref" path="BibleQuizPrefs.xml" />
+    <include domain="sharedpref" path="BibleQuizSettings.xml" />
+</full-backup-content>

@@ -1,0 +1,5 @@
+# Raw audio resources directory
+# Add your audio files here:
+# - ambient_background.mp3 (Background music - 30% volume, looping)
+# - click_sound.mp3 (UI click effect)
+# - success_sound.mp3 (Quiz correct answer sound)

@@ -1,0 +1,49 @@
+package com.gransoar.biblequiz;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface QuestionDao {
+
+    @Query("SELECT * FROM questions")
+    List<Question> getAllQuestions();
+
+    @Query("SELECT * FROM questions WHERE category = :category")
+    List<Question> getQuestionsByCategory(String category);
+
+    @Query("SELECT * FROM questions WHERE difficulty = :difficulty")
+    List<Question> getQuestionsByDifficulty(String difficulty);
+
+    @Query("SELECT * FROM questions WHERE category = :category AND difficulty = :difficulty")
+    List<Question> getQuestionsByCategoryAndDifficulty(String category, String difficulty);
+
+    @Query("SELECT DISTINCT category FROM questions")
+    List<String> getAllCategories();
+
+    @Query("SELECT COUNT(*) FROM questions WHERE category = :category")
+    int getQuestionCountByCategory(String category);
+
+    @Insert
+    void insertQuestion(Question question);
+
+    @Insert
+    void insertQuestions(List<Question> questions);
+
+    @Update
+    void updateQuestion(Question question);
+
+    @Delete
+    void deleteQuestion(Question question);
+
+    @Query("DELETE FROM questions")
+    void deleteAllQuestions();
+
+    @Query("SELECT COUNT(*) FROM questions")
+    int getQuestionCount();
+}

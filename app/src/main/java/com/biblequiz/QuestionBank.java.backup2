@@ -1,0 +1,939 @@
+package com.biblequiz;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class QuestionBank {
+    private static final Random random = new Random();
+    
+    public static List<Question> getQuestions(String category, int count) {
+        List<Question> allQuestions = getAllQuestionsForCategory(category);
+        
+        if (allQuestions.isEmpty()) {
+            return getDefaultQuestions(count);
+        }
+        
+        // Shuffle and return requested count
+        List<Question> shuffled = new ArrayList<>(allQuestions);
+        java.util.Collections.shuffle(shuffled);
+        
+        int returnCount = Math.min(count, shuffled.size());
+        return shuffled.subList(0, returnCount);
+    }
+    
+    private static List<Question> getAllQuestionsForCategory(String category) {
+        android.util.Log.d("QuestionBank", "Getting questions for category: '" + category + "'");
+        
+        List<Question> questions = new ArrayList<>();
+        
+        switch (category.toLowerCase()) {
+            case "genesis":
+                android.util.Log.d("QuestionBank", "Loading Genesis questions");
+                return getGenesisQuestions();
+            case "exodus":
+                android.util.Log.d("QuestionBank", "Loading Exodus questions");
+                return getExodusQuestions();
+            case "psalms":
+                android.util.Log.d("QuestionBank", "Loading Psalms questions");
+                return getPsalmsQuestions();
+            case "proverbs":
+                android.util.Log.d("QuestionBank", "Loading Proverbs questions");
+                return getProverbsQuestions();
+            case "kings":
+                android.util.Log.d("QuestionBank", "Loading 1 Kings questions");
+                return getKingsQuestions();
+            case "matthew":
+                android.util.Log.d("QuestionBank", "Loading Matthew questions");
+                return getMatthewQuestions();
+            case "john":
+                android.util.Log.d("QuestionBank", "Loading John questions");
+                return getJohnQuestions();
+            case "acts":
+                android.util.Log.d("QuestionBank", "Loading Acts questions");
+                return getActsQuestions();
+            case "romans":
+                android.util.Log.d("QuestionBank", "Loading Romans questions");
+                return getRomansQuestions();
+            case "corinthians":
+                android.util.Log.d("QuestionBank", "Loading 1 Corinthians questions");
+                return getCorinthiansQuestions();
+            case "revelation":
+                android.util.Log.d("QuestionBank", "Loading Revelation questions");
+                return getRevelationQuestions();
+            case "prophecy":
+                android.util.Log.d("QuestionBank", "Loading Prophecy questions");
+                return getProphecyQuestions();
+            case "general":
+                android.util.Log.d("QuestionBank", "Loading General questions");
+                return getDefaultQuestions(10);
+            default:
+                android.util.Log.w("QuestionBank", "Unknown category '" + category + "', using default questions");
+                return getDefaultQuestions(10);
+        }
+    }
+    
+    private static List<Question> getGenesisQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "What did God create on the first day?",     // question
+            "Light",                                     // optionA
+            "Water",                                     // optionB
+            "Land",                                      // optionC
+            "Animals",                                   // optionD
+            "Light",                                     // correctAnswer
+            "Genesis",                                   // category
+            "Easy",                                      // difficulty
+            "Genesis 1:3 - 'And God said, Let there be light: and there was light.'" // explanation
+        ));
+        questions.add(new Question(
+            "Who were the first man and woman?",
+            "Abraham and Sarah",
+            "Adam and Eve",
+            "Isaac and Rebecca",
+            "Jacob and Rachel",
+            "Adam and Eve",
+            "Genesis", "Easy", "Genesis 2:7, 2:22 - God formed man from dust and woman from his rib."
+        ));
+        questions.add(new Question(
+            "What was the forbidden fruit from?",
+            "Tree of Life",
+            "Tree of Knowledge of Good and Evil",
+            "Apple Tree",
+            "Fig Tree",
+            "Tree of Knowledge of Good and Evil",
+            "Genesis", "Medium", "Genesis 2:17 - 'But of the tree of the knowledge of good and evil thou shalt not eat.'"
+        ));
+        questions.add(new Question(
+            "Who built the ark?",
+            "Moses",
+            "Abraham", 
+            "Noah",
+            "David",
+            "Noah",
+            "Genesis", "Easy", "Genesis 6:14 - 'Make thee an ark of gopher wood.'"
+        ));
+        questions.add(new Question(
+            "How many of each clean animal did Noah take?",
+            "Two",
+            "Seven pairs",
+            "One",
+            "Ten",
+            "Seven pairs",
+            "Genesis", "Hard", "Genesis 7:2 - 'Of every clean beast thou shalt take to thee by sevens.'"
+        ));
+        questions.add(new Question(
+            "What sign did God give Noah after the flood?",
+            "Lightning", "Rainbow", "Dove", "Star",
+            "Rainbow",
+            "Genesis", "Easy", "Genesis 9:13 - 'I do set my bow in the cloud.'"
+        ));
+        questions.add(new Question(
+            "Who was Abraham's first son?",
+            "Isaac", "Ishmael", "Jacob", "Joseph",
+            "Ishmael",
+            "Genesis", "Medium", "Genesis 16:15 - 'And Hagar bare Abram a son: and Abram called his son's name, which Hagar bare, Ishmael.'"
+        ));
+        questions.add(new Question(
+            "What did Abraham almost sacrifice?",
+            "A lamb", "His son Isaac", "A bull", "Gold",
+            "His son Isaac",
+            "Genesis", "Medium", "Genesis 22:2 - 'Take now thy son, thine only son Isaac, whom thou lovest.'"
+        ));
+        questions.add(new Question(
+            "Who sold his birthright for a meal?",
+            "Jacob", "Isaac", "Esau", "Joseph",
+            "Esau",
+            "Genesis", "Medium", "Genesis 25:33 - 'And he sold his birthright unto Jacob.'"
+        ));
+        questions.add(new Question(
+            "How many sons did Jacob have?",
+            "Ten", "Eleven", "Twelve", "Thirteen",
+            "Twelve",
+            "Genesis", "Easy", "Genesis 35:22 - 'Now the sons of Jacob were twelve.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getExodusQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who led the Israelites out of Egypt?",
+            "Aaron", "Moses", "Joshua", "Caleb",
+            "Moses",
+            "Exodus", "Easy", "Exodus 3:10 - 'Come now therefore, and I will send thee unto Pharaoh.'"
+        ));
+        questions.add(new Question(
+            "What was the first plague in Egypt?",
+            "Frogs", "Locusts", "Water turned to blood", "Darkness",
+            "Water turned to blood",
+            "Exodus", "Medium", "Exodus 7:20 - 'And all the water that was in the river was turned to blood.'"
+        ));
+        questions.add(new Question(
+            "How many plagues were there in Egypt?",
+            "Seven", "Nine", "Ten", "Twelve",
+            "Ten",
+            "Exodus", "Easy", "Exodus chapters 7-12 describe the ten plagues."
+        ));
+        questions.add(new Question(
+            "What did Moses' rod turn into?",
+            "A fish", "A serpent", "A bird", "A tree",
+            "A serpent",
+            "Exodus", "Easy", "Exodus 4:3 - 'And it became a serpent; and Moses fled from before it.'"
+        ));
+        questions.add(new Question(
+            "What sea did the Israelites cross?",
+            "Mediterranean Sea", "Dead Sea", "Red Sea", "Sea of Galilee",
+            "Red Sea",
+            "Exodus", "Easy", "Exodus 14:21 - 'And Moses stretched out his hand over the sea.'"
+        ));
+        questions.add(new Question(
+            "How many commandments did God give Moses?",
+            "Eight", "Nine", "Ten", "Twelve",
+            "Ten",
+            "Exodus", "Easy", "Exodus 20:1-17 lists the Ten Commandments."
+        ));
+        questions.add(new Question(
+            "On which mountain did Moses receive the law?",
+            "Mount Ararat", "Mount Sinai", "Mount Carmel", "Mount Zion",
+            "Mount Sinai",
+            "Exodus", "Easy", "Exodus 19:20 - 'And the LORD came down upon mount Sinai.'"
+        ));
+        questions.add(new Question(
+            "What did the Israelites worship while Moses was on the mountain?",
+            "A silver statue", "A golden calf", "A bronze serpent", "A wooden idol",
+            "A golden calf",
+            "Exodus", "Medium", "Exodus 32:4 - 'And he received them at their hand, and fashioned it with a graving tool, after he had made it a molten calf.'"
+        ));
+        questions.add(new Question(
+            "What covered the tabernacle by day?",
+            "Fire", "A cloud", "Smoke", "Light",
+            "A cloud",
+            "Exodus", "Medium", "Exodus 40:34 - 'Then a cloud covered the tent of the congregation.'"
+        ));
+        questions.add(new Question(
+            "Who was Moses' brother and spokesman?",
+            "Joshua", "Caleb", "Aaron", "Miriam",
+            "Aaron",
+            "Exodus", "Easy", "Exodus 4:14 - 'Is not Aaron the Levite thy brother?'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getPsalmsQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote most of the Psalms?",
+            "Solomon", "David", "Moses", "Samuel",
+            "David",
+            "Psalms", "Easy", "David is credited with writing about half of the 150 Psalms."
+        ));
+        questions.add(new Question(
+            "What is the first word of Psalm 1?",
+            "Praise", "Blessed", "O Lord", "Hallelujah",
+            "Blessed",
+            "Psalms", "Easy", "Psalm 1:1 - 'Blessed is the man that walketh not in the counsel of the ungodly.'"
+        ));
+        questions.add(new Question(
+            "'The Lord is my shepherd' begins which Psalm?",
+            "Psalm 22", "Psalm 23", "Psalm 24", "Psalm 25",
+            "Psalm 23",
+            "Psalms", "Easy", "Psalm 23:1 - 'The LORD is my shepherd; I shall not want.'"
+        ));
+        questions.add(new Question(
+            "How many Psalms are there?",
+            "100", "120", "150", "200",
+            "150",
+            "Psalms", "Easy", "The Book of Psalms contains 150 individual psalms."
+        ));
+        questions.add(new Question(
+            "Which Psalm starts with 'Make a joyful noise unto the Lord'?",
+            "Psalm 98", "Psalm 99", "Psalm 100", "Psalm 101",
+            "Psalm 100",
+            "Psalms", "Medium", "Psalm 100:1 - 'Make a joyful noise unto the LORD, all ye lands.'"
+        ));
+        questions.add(new Question(
+            "What does 'Selah' mean in the Psalms?",
+            "Amen", "Pause/Reflect", "Sing Louder", "The End",
+            "Pause/Reflect",
+            "Psalms", "Hard", "Selah appears 71 times in Psalms, likely meaning to pause and reflect."
+        ));
+        questions.add(new Question(
+            "Which Psalm is known as the 'Shepherd's Psalm'?",
+            "Psalm 1", "Psalm 19", "Psalm 23", "Psalm 51",
+            "Psalm 23",
+            "Psalms", "Easy", "Psalm 23 begins 'The LORD is my shepherd' and is commonly called the Shepherd's Psalm."
+        ));
+        questions.add(new Question(
+            "In Psalm 119, what is the psalm about?",
+            "God's creation", "God's word/law", "David's sins", "Temple worship",
+            "God's word/law",
+            "Psalms", "Medium", "Psalm 119 is an acrostic poem about the beauty and importance of God's law."
+        ));
+        questions.add(new Question(
+            "Which is the shortest Psalm?",
+            "Psalm 117", "Psalm 23", "Psalm 1", "Psalm 150",
+            "Psalm 117",
+            "Psalms", "Hard", "Psalm 117 has only two verses, making it the shortest psalm."
+        ));
+        questions.add(new Question(
+            "'Weeping may endure for a night, but joy comes in the morning' is from which Psalm?",
+            "Psalm 27", "Psalm 30", "Psalm 42", "Psalm 51",
+            "Psalm 30",
+            "Psalms", "Medium", "Psalm 30:5 - 'Weeping may endure for a night, but joy cometh in the morning.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getProverbsQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote most of the book of Proverbs?",
+            "David", "Solomon", "Moses", "Isaiah",
+            "Solomon",
+            "Proverbs", "Easy", "Proverbs 1:1 - 'The proverbs of Solomon the son of David, king of Israel.'"
+        ));
+        questions.add(new Question(
+            "'The fear of the Lord is the beginning of' what?",
+            "Faith", "Wisdom", "Love", "Understanding",
+            "Wisdom",
+            "Proverbs", "Easy", "Proverbs 9:10 - 'The fear of the LORD is the beginning of wisdom.'"
+        ));
+        questions.add(new Question(
+            "'Trust in the Lord with all your heart and lean not on your own' what?",
+            "Strength", "Understanding", "Wisdom", "Knowledge",
+            "Understanding",
+            "Proverbs", "Easy", "Proverbs 3:5 - 'Trust in the LORD with all thine heart; and lean not unto thine own understanding.'"
+        ));
+        questions.add(new Question(
+            "'A soft answer turns away' what?",
+            "Enemies", "Wrath", "Evil", "Temptation",
+            "Wrath",
+            "Proverbs", "Easy", "Proverbs 15:1 - 'A soft answer turneth away wrath.'"
+        ));
+        questions.add(new Question(
+            "'Pride goes before' what?",
+            "A fall", "Honor", "Wisdom", "Success",
+            "A fall",
+            "Proverbs", "Easy", "Proverbs 16:18 - 'Pride goeth before destruction, and an haughty spirit before a fall.'"
+        ));
+        questions.add(new Question(
+            "According to Proverbs, what does 'iron sharpen'?",
+            "Gold", "Iron", "Steel", "Silver",
+            "Iron",
+            "Proverbs", "Medium", "Proverbs 27:17 - 'Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.'"
+        ));
+        questions.add(new Question(
+            "'Train up a child in the way he should go, and when he is old' what will happen?",
+            "He will be wise", "He will not depart from it", "He will be blessed", "He will prosper",
+            "He will not depart from it",
+            "Proverbs", "Medium", "Proverbs 22:6 - 'Train up a child in the way he should go: and when he is old, he will not depart from it.'"
+        ));
+        questions.add(new Question(
+            "What is 'more precious than rubies'?",
+            "Gold", "Silver", "Wisdom", "Love",
+            "Wisdom",
+            "Proverbs", "Medium", "Proverbs 8:11 - 'For wisdom is better than rubies.'"
+        ));
+        questions.add(new Question(
+            "'The righteous man walks in his' what?",
+            "Integrity", "Strength", "Faith", "Power",
+            "Integrity",
+            "Proverbs", "Medium", "Proverbs 20:7 - 'The just man walketh in his integrity.'"
+        ));
+        questions.add(new Question(
+            "'Where there is no vision, the people' what?",
+            "Suffer", "Perish", "Fail", "Wander",
+            "Perish",
+            "Proverbs", "Medium", "Proverbs 29:18 - 'Where there is no vision, the people perish.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getKingsQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who was the first king of Israel?",
+            "David", "Solomon", "Saul", "Samuel",
+            "Saul",
+            "1 Kings", "Easy", "1 Samuel 10:1 - Samuel anointed Saul as the first king of Israel."
+        ));
+        questions.add(new Question(
+            "Who succeeded King David?",
+            "Saul", "Solomon", "Absalom", "Jonathan",
+            "Solomon",
+            "1 Kings", "Easy", "1 Kings 1:39 - 'And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon.'"
+        ));
+        questions.add(new Question(
+            "What did Solomon ask God for?",
+            "Long life", "Riches", "Wisdom", "Victory in battle",
+            "Wisdom",
+            "1 Kings", "Easy", "1 Kings 3:9 - 'Give therefore thy servant an understanding heart to judge thy people.'"
+        ));
+        questions.add(new Question(
+            "How many years did it take to build Solomon's temple?",
+            "Three", "Five", "Seven", "Ten",
+            "Seven",
+            "1 Kings", "Medium", "1 Kings 6:38 - 'So was he seven years in building it.'"
+        ));
+        questions.add(new Question(
+            "Which queen came to test Solomon's wisdom?",
+            "Queen of Egypt", "Queen of Sheba", "Queen of Babylon", "Queen of Persia",
+            "Queen of Sheba",
+            "1 Kings", "Easy", "1 Kings 10:1 - 'And when the queen of Sheba heard of the fame of Solomon.'"
+        ));
+        questions.add(new Question(
+            "Who was the prophet that confronted King Ahab?",
+            "Isaiah", "Jeremiah", "Elijah", "Elisha",
+            "Elijah",
+            "1 Kings", "Easy", "1 Kings 18:1 - 'And it came to pass after many days, that the word of the LORD came to Elijah.'"
+        ));
+        questions.add(new Question(
+            "On which mountain did Elijah challenge the prophets of Baal?",
+            "Mount Sinai", "Mount Carmel", "Mount Horeb", "Mount Zion",
+            "Mount Carmel",
+            "1 Kings", "Medium", "1 Kings 18:19 - 'Now therefore send, and gather to me all Israel unto mount Carmel.'"
+        ));
+        questions.add(new Question(
+            "How many times did Elijah's servant look for rain clouds?",
+            "Three", "Five", "Seven", "Ten",
+            "Seven",
+            "1 Kings", "Hard", "1 Kings 18:43 - 'And he said, Go again seven times.'"
+        ));
+        questions.add(new Question(
+            "Who succeeded Elijah as prophet?",
+            "Isaiah", "Elisha", "Jeremiah", "Samuel",
+            "Elisha",
+            "1 Kings", "Easy", "2 Kings 2:9 - 'And it came to pass, when they were gone over, that Elijah said unto Elisha.'"
+        ));
+        questions.add(new Question(
+            "What was King Solomon's father's name?",
+            "Saul", "Samuel", "David", "Jesse",
+            "David",
+            "1 Kings", "Easy", "1 Kings 1:13 - 'Go and get thee in unto king David.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getMatthewQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "What were the names of Jesus' earthly parents?",
+            "John and Mary", "Joseph and Mary", "James and Sarah", "Peter and Martha",
+            "Joseph and Mary",
+            "Matthew", "Easy", "Matthew 1:16 - 'And Jacob begat Joseph the husband of Mary, of whom was born Jesus.'"
+        ));
+        questions.add(new Question(
+            "In what city was Jesus born?",
+            "Jerusalem", "Nazareth", "Bethlehem", "Capernaum",
+            "Bethlehem",
+            "Matthew", "Easy", "Matthew 2:1 - 'Now when Jesus was born in Bethlehem of Judaea.'"
+        ));
+        questions.add(new Question(
+            "How many wise men came to see baby Jesus?",
+            "Two", "Three", "Four", "The Bible doesn't say",
+            "The Bible doesn't say",
+            "Matthew", "Hard", "Matthew 2:1 mentions 'wise men' but doesn't specify the number."
+        ));
+        questions.add(new Question(
+            "Who baptized Jesus?",
+            "Peter", "John the Baptist", "Paul", "James",
+            "John the Baptist",
+            "Matthew", "Easy", "Matthew 3:13 - 'Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.'"
+        ));
+        questions.add(new Question(
+            "How many days was Jesus tempted in the wilderness?",
+            "30", "40", "50", "70",
+            "40",
+            "Matthew", "Easy", "Matthew 4:2 - 'And when he had fasted forty days and forty nights.'"
+        ));
+        questions.add(new Question(
+            "What was Matthew's other name?",
+            "Bartholomew", "Levi", "Simon", "Thomas",
+            "Levi",
+            "Matthew", "Medium", "Matthew 9:9 - 'And as Jesus passed forth from thence, he saw a man, named Matthew, sitting at the receipt of custom.'"
+        ));
+        questions.add(new Question(
+            "In the Sermon on the Mount, Jesus said 'Blessed are the' what 'for they shall inherit the earth'?",
+            "Pure in heart", "Peacemakers", "Meek", "Merciful",
+            "Meek",
+            "Matthew", "Medium", "Matthew 5:5 - 'Blessed are the meek: for they shall inherit the earth.'"
+        ));
+        questions.add(new Question(
+            "What did Jesus say we cannot serve along with God?",
+            "Satan", "Mammon", "The world", "Ourselves",
+            "Mammon",
+            "Matthew", "Medium", "Matthew 6:24 - 'Ye cannot serve God and mammon.'"
+        ));
+        questions.add(new Question(
+            "According to Jesus, what should we seek first?",
+            "Happiness", "The kingdom of God", "Peace", "Love",
+            "The kingdom of God",
+            "Matthew", "Easy", "Matthew 6:33 - 'But seek ye first the kingdom of God, and his righteousness.'"
+        ));
+        questions.add(new Question(
+            "How many disciples did Jesus choose?",
+            "10", "11", "12", "13",
+            "12",
+            "Matthew", "Easy", "Matthew 10:1 - 'And when he had called unto him his twelve disciples.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getJohnQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "How does the Gospel of John begin?",
+            "'The book of the generation'", "'In the beginning was the Word'", "'Now it came to pass'", "'The former treatise'",
+            "'In the beginning was the Word'",
+            "John", "Easy", "John 1:1 - 'In the beginning was the Word, and the Word was with God, and the Word was God.'"
+        ));
+        questions.add(new Question(
+            "What was Jesus' first miracle?",
+            "Healing a blind man", "Walking on water", "Turning water into wine", "Feeding 5000",
+            "Turning water into wine",
+            "John", "Easy", "John 2:11 - 'This beginning of miracles did Jesus in Cana of Galilee.'"
+        ));
+        questions.add(new Question(
+            "To whom did Jesus say 'You must be born again'?",
+            "Peter", "Nicodemus", "Thomas", "Philip",
+            "Nicodemus",
+            "John", "Easy", "John 3:3 - 'Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again.'"
+        ));
+        questions.add(new Question(
+            "Complete this famous verse: 'For God so loved the world that he gave his only begotten Son, that whosoever believes in him should not perish but have' what?",
+            "Peace", "Joy", "Everlasting life", "Forgiveness",
+            "Everlasting life",
+            "John", "Easy", "John 3:16 - 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.'"
+        ));
+        questions.add(new Question(
+            "Jesus said 'I am the bread of' what?",
+            "Heaven", "Life", "God", "Truth",
+            "Life",
+            "John", "Easy", "John 6:35 - 'And Jesus said unto them, I am the bread of life.'"
+        ));
+        questions.add(new Question(
+            "Who said 'My Lord and my God' when he saw Jesus after the resurrection?",
+            "Peter", "John", "Thomas", "James",
+            "Thomas",
+            "John", "Medium", "John 20:28 - 'And Thomas answered and said unto him, My Lord and my God.'"
+        ));
+        questions.add(new Question(
+            "Jesus said 'I am the way, the truth, and the' what?",
+            "Light", "Life", "Love", "Lord",
+            "Life",
+            "John", "Easy", "John 14:6 - 'Jesus saith unto him, I am the way, the truth, and the life.'"
+        ));
+        questions.add(new Question(
+            "What did Jesus write on the ground?",
+            "The Ten Commandments", "The woman's sins", "The Bible doesn't say", "A warning",
+            "The Bible doesn't say",
+            "John", "Hard", "John 8:6-8 mentions Jesus writing but doesn't specify what he wrote."
+        ));
+        questions.add(new Question(
+            "Jesus said 'Before Abraham was, I' what?",
+            "Existed", "Am", "Lived", "Was",
+            "Am",
+            "John", "Medium", "John 8:58 - 'Jesus said unto them, Verily, verily, I say unto you, Before Abraham was, I am.'"
+        ));
+        questions.add(new Question(
+            "What is the shortest verse in the Bible?",
+            "God is love", "Jesus wept", "Be strong", "Pray always",
+            "Jesus wept",
+            "John", "Easy", "John 11:35 - 'Jesus wept.' This is the shortest verse in the Bible."
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getActsQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote the book of Acts?",
+            "Paul", "Luke", "Peter", "John",
+            "Luke",
+            "Acts", "Medium", "Acts 1:1 - Luke addresses Theophilus, as he did in his Gospel."
+        ));
+        questions.add(new Question(
+            "On what day did the Holy Spirit come upon the disciples?",
+            "Easter", "Christmas", "Pentecost", "Passover",
+            "Pentecost",
+            "Acts", "Easy", "Acts 2:1 - 'And when the day of Pentecost was fully come.'"
+        ));
+        questions.add(new Question(
+            "How many people were added to the church on the day of Pentecost?",
+            "1000", "2000", "3000", "5000",
+            "3000",
+            "Acts", "Medium", "Acts 2:41 - 'Then they that gladly received his word were baptized: and the same day there were added unto them about three thousand souls.'"
+        ));
+        questions.add(new Question(
+            "Who was the first Christian martyr?",
+            "Peter", "Paul", "Stephen", "James",
+            "Stephen",
+            "Acts", "Easy", "Acts 7:60 - Stephen was stoned to death, becoming the first Christian martyr."
+        ));
+        questions.add(new Question(
+            "What was Paul's name before his conversion?",
+            "Simon", "Saul", "Samuel", "Solomon",
+            "Saul",
+            "Acts", "Easy", "Acts 9:1 - 'And Saul, yet breathing out threatenings and slaughter against the disciples.'"
+        ));
+        questions.add(new Question(
+            "On what road was Paul converted?",
+            "Road to Jerusalem", "Road to Damascus", "Road to Antioch", "Road to Rome",
+            "Road to Damascus",
+            "Acts", "Easy", "Acts 9:3 - 'And as he journeyed, he came near Damascus.'"
+        ));
+        questions.add(new Question(
+            "Who was Paul's companion on his first missionary journey?",
+            "Silas", "Timothy", "Barnabas", "Luke",
+            "Barnabas",
+            "Acts", "Medium", "Acts 13:2 - 'Separate me Barnabas and Saul for the work whereunto I have called them.'"
+        ));
+        questions.add(new Question(
+            "In what city were believers first called Christians?",
+            "Jerusalem", "Antioch", "Damascus", "Rome",
+            "Antioch",
+            "Acts", "Medium", "Acts 11:26 - 'And the disciples were called Christians first in Antioch.'"
+        ));
+        questions.add(new Question(
+            "Who fell asleep during Paul's long sermon and fell out a window?",
+            "Timothy", "Eutychus", "Silas", "Barnabas",
+            "Eutychus",
+            "Acts", "Hard", "Acts 20:9 - 'And there sat in a window a certain young man named Eutychus.'"
+        ));
+        questions.add(new Question(
+            "Paul was bitten by what kind of animal on the island of Malta?",
+            "Spider", "Scorpion", "Snake", "Lizard",
+            "Snake",
+            "Acts", "Medium", "Acts 28:3 - 'And when Paul had gathered a bundle of sticks, and laid them on the fire, there came a viper out of the heat, and fastened on his hand.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getRomansQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote the book of Romans?",
+            "Peter", "Paul", "James", "John",
+            "Paul",
+            "Romans", "Easy", "Romans 1:1 - 'Paul, a servant of Jesus Christ, called to be an apostle.'"
+        ));
+        questions.add(new Question(
+            "According to Romans, all have done what and fall short of the glory of God?",
+            "Failed", "Sinned", "Erred", "Stumbled",
+            "Sinned",
+            "Romans", "Easy", "Romans 3:23 - 'For all have sinned, and come short of the glory of God.'"
+        ));
+        questions.add(new Question(
+            "What is the wages of sin?",
+            "Suffering", "Death", "Punishment", "Separation",
+            "Death",
+            "Romans", "Easy", "Romans 6:23 - 'For the wages of sin is death; but the gift of God is eternal life.'"
+        ));
+        questions.add(new Question(
+            "According to Romans 8:28, all things work together for good to whom?",
+            "Everyone", "The righteous", "Those who love God", "The faithful",
+            "Those who love God",
+            "Romans", "Easy", "Romans 8:28 - 'And we know that all things work together for good to them that love God.'"
+        ));
+        questions.add(new Question(
+            "Complete: 'If God be for us, who can be' what?",
+            "Against us", "With us", "Above us", "Before us",
+            "Against us",
+            "Romans", "Easy", "Romans 8:31 - 'What shall we then say to these things? If God be for us, who can be against us?'"
+        ));
+        questions.add(new Question(
+            "According to Romans, faith comes by what?",
+            "Hearing", "Seeing", "Believing", "Praying",
+            "Hearing",
+            "Romans", "Medium", "Romans 10:17 - 'So then faith cometh by hearing, and hearing by the word of God.'"
+        ));
+        questions.add(new Question(
+            "Paul says we should present our bodies as a living what?",
+            "Offering", "Sacrifice", "Gift", "Service",
+            "Sacrifice",
+            "Romans", "Medium", "Romans 12:1 - 'I beseech you therefore, brethren, by the mercies of God, that ye present your bodies a living sacrifice.'"
+        ));
+        questions.add(new Question(
+            "According to Romans, love does what to a neighbor?",
+            "Blesses", "Helps", "No harm", "Forgives",
+            "No harm",
+            "Romans", "Medium", "Romans 13:10 - 'Love worketh no ill to his neighbour: therefore love is the fulfilling of the law.'"
+        ));
+        questions.add(new Question(
+            "Paul says he is not ashamed of what?",
+            "His past", "The cross", "The gospel", "His calling",
+            "The gospel",
+            "Romans", "Easy", "Romans 1:16 - 'For I am not ashamed of the gospel of Christ.'"
+        ));
+        questions.add(new Question(
+            "According to Romans, how are we justified?",
+            "By works", "By faith", "By love", "By obedience",
+            "By faith",
+            "Romans", "Easy", "Romans 5:1 - 'Therefore being justified by faith, we have peace with God.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getCorinthiansQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote 1 Corinthians?",
+            "Peter", "Paul", "James", "John",
+            "Paul",
+            "1 Corinthians", "Easy", "1 Corinthians 1:1 - 'Paul, called to be an apostle of Jesus Christ.'"
+        ));
+        questions.add(new Question(
+            "According to 1 Corinthians 13, what is the greatest of faith, hope, and love?",
+            "Faith", "Hope", "Love", "All are equal",
+            "Love",
+            "1 Corinthians", "Easy", "1 Corinthians 13:13 - 'And now abideth faith, hope, charity, these three; but the greatest of these is charity.'"
+        ));
+        questions.add(new Question(
+            "Paul says our body is the temple of what?",
+            "God", "The Holy Spirit", "Christ", "Love",
+            "The Holy Spirit",
+            "1 Corinthians", "Medium", "1 Corinthians 6:19 - 'What? know ye not that your body is the temple of the Holy Ghost.'"
+        ));
+        questions.add(new Question(
+            "According to Paul, love is not what?",
+            "Patient", "Puffed up", "Kind", "Hopeful",
+            "Puffed up",
+            "1 Corinthians", "Medium", "1 Corinthians 13:4 - 'Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up.'"
+        ));
+        questions.add(new Question(
+            "'When I was a child, I spoke as a child, I understood as a child, I thought as a child: but when I became a man, I put away' what?",
+            "Childish things", "Childish ways", "Childish thoughts", "Childish games",
+            "Childish things",
+            "1 Corinthians", "Medium", "1 Corinthians 13:11 - 'When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things.'"
+        ));
+        questions.add(new Question(
+            "Paul says we see through a glass, how?",
+            "Clearly", "Darkly", "Brightly", "Slowly",
+            "Darkly",
+            "1 Corinthians", "Medium", "1 Corinthians 13:12 - 'For now we see through a glass, darkly.'"
+        ));
+        questions.add(new Question(
+            "According to Paul, what will not inherit the kingdom of God?",
+            "The poor", "The unrighteous", "The weak", "The foolish",
+            "The unrighteous",
+            "1 Corinthians", "Medium", "1 Corinthians 6:9 - 'Know ye not that the unrighteous shall not inherit the kingdom of God?'"
+        ));
+        questions.add(new Question(
+            "Paul became all things to all men that he might do what?",
+            "Please them", "Save some", "Teach them", "Help them",
+            "Save some",
+            "1 Corinthians", "Medium", "1 Corinthians 9:22 - 'I am made all things to all men, that I might by all means save some.'"
+        ));
+        questions.add(new Question(
+            "What does Paul say about speaking in tongues without an interpreter?",
+            "It's encouraged", "Keep silent in church", "Speak softly", "Only on Sunday",
+            "Keep silent in church",
+            "1 Corinthians", "Hard", "1 Corinthians 14:28 - 'But if there be no interpreter, let him keep silence in the church.'"
+        ));
+        questions.add(new Question(
+            "According to Paul, in what were the Corinthians enriched?",
+            "Wealth and power", "Knowledge and utterance", "Faith and love", "Hope and joy",
+            "Knowledge and utterance",
+            "1 Corinthians", "Hard", "1 Corinthians 1:5 - 'That in every thing ye are enriched by him, in all utterance, and in all knowledge.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getRevelationQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Who wrote the book of Revelation?",
+            "Paul", "Peter", "John", "James",
+            "John",
+            "Revelation", "Easy", "Revelation 1:1 - 'The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified it by his angel unto his servant John.'"
+        ));
+        questions.add(new Question(
+            "To how many churches did John write in Revelation?",
+            "Five", "Six", "Seven", "Eight",
+            "Seven",
+            "Revelation", "Easy", "Revelation 1:4 - John wrote to the seven churches in Asia."
+        ));
+        questions.add(new Question(
+            "What was the first church mentioned in Revelation?",
+            "Smyrna", "Ephesus", "Pergamos", "Thyatira",
+            "Ephesus",
+            "Revelation", "Easy", "Revelation 2:1 - 'Unto the angel of the church of Ephesus write.'"
+        ));
+        questions.add(new Question(
+            "What did John see in the right hand of Him who sat on the throne?",
+            "A sword", "A scroll", "A crown", "A key",
+            "A scroll",
+            "Revelation", "Medium", "Revelation 5:1 - 'And I saw in the right hand of him that sat on the throne a book written within and on the backside, sealed with seven seals.'"
+        ));
+        questions.add(new Question(
+            "How many seals were on the scroll?",
+            "Five", "Six", "Seven", "Twelve",
+            "Seven",
+            "Revelation", "Easy", "Revelation 5:1 - 'sealed with seven seals.'"
+        ));
+        questions.add(new Question(
+            "What color was the first horse in Revelation?",
+            "Red", "Black", "Pale", "White",
+            "White",
+            "Revelation", "Medium", "Revelation 6:2 - 'And I saw, and behold a white horse.'"
+        ));
+        questions.add(new Question(
+            "How many people will be sealed from each tribe of Israel?",
+            "10,000", "12,000", "24,000", "144,000",
+            "12,000",
+            "Revelation", "Hard", "Revelation 7:4-8 - 12,000 from each of the twelve tribes, totaling 144,000."
+        ));
+        questions.add(new Question(
+            "What is the number of the beast?",
+            "616", "666", "777", "888",
+            "666",
+            "Revelation", "Easy", "Revelation 13:18 - 'Here is wisdom. Let him that hath understanding count the number of the beast: for it is the number of a man; and his number is Six hundred threescore and six.'"
+        ));
+        questions.add(new Question(
+            "What are the names of the two witnesses?",
+            "Moses and Elijah", "Enoch and Elijah", "The Bible doesn't say", "Peter and Paul",
+            "The Bible doesn't say",
+            "Revelation", "Hard", "Revelation 11 mentions two witnesses but doesn't name them specifically."
+        ));
+        questions.add(new Question(
+            "What is the name of the final battle?",
+            "Armageddon", "Megiddo", "Gog and Magog", "The Great War",
+            "Armageddon",
+            "Revelation", "Medium", "Revelation 16:16 - 'And he gathered them together into a place called in the Hebrew tongue Armageddon.'"
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getProphecyQuestions() {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "Which prophet was swallowed by a great fish?",
+            "Jeremiah", "Jonah", "Joel", "Hosea",
+            "Jonah",
+            "Prophecy", "Easy", "Jonah 1:17 - 'Now the LORD had prepared a great fish to swallow up Jonah.'"
+        ));
+        questions.add(new Question(
+            "How many days was Jonah in the belly of the fish?",
+            "Two", "Three", "Seven", "Forty",
+            "Three",
+            "Prophecy", "Easy", "Jonah 1:17 - 'And Jonah was in the belly of the fish three days and three nights.'"
+        ));
+        questions.add(new Question(
+            "Which prophet confronted King David about his sin with Bathsheba?",
+            "Samuel", "Nathan", "Gad", "Isaiah",
+            "Nathan",
+            "Prophecy", "Medium", "2 Samuel 12:1 - 'And the LORD sent Nathan unto David.'"
+        ));
+        questions.add(new Question(
+            "Which prophet was taken up to heaven in a whirlwind?",
+            "Elijah", "Elisha", "Enoch", "Moses",
+            "Elijah",
+            "Prophecy", "Easy", "2 Kings 2:11 - 'And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven.'"
+        ));
+        questions.add(new Question(
+            "Which prophet had a vision of the valley of dry bones?",
+            "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
+            "Ezekiel",
+            "Prophecy", "Medium", "Ezekiel 37:1 - 'The hand of the LORD was upon me, and carried me out in the spirit of the LORD, and set me down in the midst of the valley which was full of bones.'"
+        ));
+        questions.add(new Question(
+            "Which prophet interpreted dreams for King Nebuchadnezzar?",
+            "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
+            "Daniel",
+            "Prophecy", "Easy", "Daniel 2:19 - 'Then was the secret revealed unto Daniel in a night vision.'"
+        ));
+        questions.add(new Question(
+            "Which prophet married a prostitute as a symbol of Israel's unfaithfulness?",
+            "Hosea", "Joel", "Amos", "Micah",
+            "Hosea",
+            "Prophecy", "Hard", "Hosea 1:2 - 'Go, take unto thee a wife of whoredoms.'"
+        ));
+        questions.add(new Question(
+            "Which prophet prophesied about the Messiah being born in Bethlehem?",
+            "Isaiah", "Jeremiah", "Micah", "Malachi",
+            "Micah",
+            "Prophecy", "Medium", "Micah 5:2 - 'But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel.'"
+        ));
+        questions.add(new Question(
+            "Which prophet saw the Lord 'high and lifted up' in the temple?",
+            "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
+            "Isaiah",
+            "Prophecy", "Easy", "Isaiah 6:1 - 'In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up.'"
+        ));
+        questions.add(new Question(
+            "Which is the longest prophetic book in the Old Testament?",
+            "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
+            "Jeremiah",
+            "Prophecy", "Hard", "The book of Jeremiah contains 52 chapters, making it the longest prophetic book."
+        ));
+        return questions;
+    }
+    
+    private static List<Question> getDefaultQuestions(int count) {
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question(
+            "How many books are in the Bible?",
+            "64", "65", "66", "67",
+            "66",
+            "General", "Easy", "The Bible contains 39 Old Testament books and 27 New Testament books."
+        ));
+        questions.add(new Question(
+            "What is the first book of the Bible?",
+            "Exodus", "Genesis", "Leviticus", "Numbers",
+            "Genesis",
+            "General", "Easy", "Genesis is the first book of both the Bible and the Old Testament."
+        ));
+        questions.add(new Question(
+            "What is the last book of the Bible?",
+            "Jude", "3 John", "Revelation", "Hebrews",
+            "Revelation",
+            "General", "Easy", "Revelation is the final book of the New Testament and the Bible."
+        ));
+        questions.add(new Question(
+            "How many authors wrote the Bible?",
+            "Around 40", "Exactly 50", "Around 60", "Exactly 70",
+            "Around 40",
+            "General", "Medium", "Approximately 40 different authors wrote the books of the Bible over about 1,500 years."
+        ));
+        questions.add(new Question(
+            "Which language was most of the Old Testament originally written in?",
+            "Greek", "Aramaic", "Hebrew", "Latin",
+            "Hebrew",
+            "General", "Medium", "Most of the Old Testament was written in Hebrew, with some portions in Aramaic."
+        ));
+        questions.add(new Question(
+            "Which language was the New Testament originally written in?",
+            "Hebrew", "Aramaic", "Greek", "Latin",
+            "Greek",
+            "General", "Medium", "The New Testament was originally written in Koine Greek."
+        ));
+        questions.add(new Question(
+            "How many chapters are in the book of Psalms?",
+            "100", "120", "150", "200",
+            "150",
+            "General", "Easy", "The book of Psalms contains 150 chapters (individual psalms)."
+        ));
+        questions.add(new Question(
+            "What does 'Bible' mean?",
+            "Holy Word", "Sacred Text", "Books", "God's Message",
+            "Books",
+            "General", "Medium", "The word 'Bible' comes from the Greek word 'biblia' meaning 'books.'"
+        ));
+        questions.add(new Question(
+            "How many years did it take to write the entire Bible?",
+            "About 1,000", "About 1,500", "About 2,000", "About 500",
+            "About 1,500",
+            "General", "Hard", "The Bible was written over approximately 1,500 years by about 40 different authors."
+        ));
+        questions.add(new Question(
+            "What is the shortest book in the Bible?",
+            "Philemon", "2 John", "3 John", "Jude",
+            "2 John",
+            "General", "Hard", "2 John has only 13 verses, making it the shortest book in the Bible."
+        ));
+        
+        // Return the requested count, or all if count is larger
+        return questions.subList(0, Math.min(count, questions.size()));
+    }
+}

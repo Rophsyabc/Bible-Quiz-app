@@ -1,0 +1,35 @@
+// Top-level plugins block might be here, e.g., plugins { id 'com.android.application' }
+
+android {
+    // Add the namespace here, as requested
+    namespace 'com.biblequiz'
+
+    // Your existing configuration will be here
+    compileSdk34 // Example - use your actual SDK version
+
+    defaultConfig {
+        applicationId "com.biblequiz" // This should already exist
+        minSdk 21 // Example - use your actual minSdk
+        targetSdk 34 // Example - use your actual targetSdk
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // This block might also be in your file
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// Your dependencies block will be here
+// dependencies { ... }// dependencies { ... }

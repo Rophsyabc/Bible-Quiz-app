@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Quiz App Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .phone-frame {
+            width: 375px;
+            height: 667px;
+            background: #000;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: #F5F5F5;
+            border-radius: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .app-header {
+            background: #3F51B5;
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .app-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .app-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .input-group {
+            margin-bottom: 16px;
+        }
+        
+        .label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: #3F51B5;
+        }
+        
+        .select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #3F51B5;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #303F9F;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #3F51B5;
+            border: 2px solid #3F51B5;
+            margin: 8px 0;
+        }
+        
+        .btn-row {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-row .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+        }
+        
+        .quiz-screen {
+            display: none;
+        }
+        
+        .question-header {
+            background: #3F51B5;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .timer {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #E0E0E0;
+            margin: 0 20px 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #3F51B5;
+            width: 30%;
+            border-radius: 4px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        
+        .verse-ref {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        
+        .option {
+            background: #FAFAFA;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: #E3F2FD;
+            border-color: #3F51B5;
+        }
+        
+        .demo-text {
+            text-align: center;
+            color: #666;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .switch-view {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .switch-btn {
+            background: #FF4081;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="screen">
+            <!-- Main Menu Screen -->
+            <div id="main-screen">
+                <div class="app-header">
+                    <div class="app-title">📖 Bible Quiz</div>
+                    <div class="app-subtitle">Test Your Bible Knowledge</div>
+                </div>
+                
+                <div class="content">
+                    <div class="card">
+                        <div class="input-group">
+                            <label class="label">Player Name</label>
+                            <input type="text" class="input" placeholder="Enter your name" value="Player 1">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="label">Category</label>
+                            <select class="select">
+                                <option>All Categories</option>
+                                <option>Old Testament</option>
+                                <option>New Testament</option>
+                                <option>General</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="label">Difficulty</label>
+                            <select class="select">
+                                <option>All Difficulties</option>
+                                <option>Easy</option>
+                                <option>Medium</option>
+                                <option>Hard</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                    </div>
+                    
+                    <div class="btn-row">
+                        <button class="btn btn-secondary">View Scores</button>
+                        <button class="btn btn-secondary">Settings</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="quiz-screen">
+                <div class="question-header">
+                    <div>
+                        <div style="font-weight: bold;">Question 3/10</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Score: 20</div>
+                    </div>
+                    <div class="timer">⏱️ 27s</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <div class="content">
+                    <div class="card">
+                        <div class="question-text">Who built the ark to survive the great flood?</div>
+                        <div class="verse-ref">Reference: Genesis 6:14</div>
+                        
+                        <div class="option">A. Moses</div>
+                        <div class="option">B. Abraham</div>
+                        <div class="option" style="background: #E3F2FD; border-color: #3F51B5;">C. Noah ✓</div>
+                        <div class="option">D. David</div>
+                        
+                        <button class="btn btn-primary" style="margin-top: 20px;">Next Question</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-text">
+                📱 Interactive Bible Quiz App Preview<br>
+                Complete with database, scoring, and more!
+            </div>
+            
+            <div class="switch-view">
+                <button class="switch-btn" onclick="toggleView()">Switch View</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let isQuizView = false;
+        
+        function toggleView() {
+            const mainScreen = document.getElementById('main-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            
+            if (isQuizView) {
+                mainScreen.style.display = 'block';
+                quizScreen.style.display = 'none';
+            } else {
+                mainScreen.style.display = 'none';
+                quizScreen.style.display = 'block';
+            }
+            isQuizView = !isQuizView;
+        }
+        
+        function startQuiz() {
+            toggleView();
+        }
+        
+        // Add some interactive feedback
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.style.background = '#FAFAFA';
+                    opt.style.borderColor = '#E0E0E0';
+                });
+                this.style.background = '#E3F2FD';
+                this.style.borderColor = '#3F51B5';
+            });
+        });
+    </script>
+</body>
+</html>
